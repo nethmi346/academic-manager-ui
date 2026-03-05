@@ -1,0 +1,109 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:dg="clr-namespace:Avalonia.Controls;assembly=Avalonia.Controls.DataGrid"
+             x:Class="AcademicManager.Desktop.Views.SubjectsView"
+             x:CompileBindings="False">
+  <Grid RowDefinitions="Auto,*,Auto"
+        RowSpacing="12">
+    <Grid ColumnDefinitions="*,Auto"
+          ColumnSpacing="10">
+      <StackPanel Orientation="Horizontal"
+                  Spacing="8"
+                  VerticalAlignment="Center">
+        <TextBlock Text="Semester Filter"
+                   VerticalAlignment="Center" />
+        <TextBox Width="110"
+                 Watermark="all"
+                 Text="{Binding FilterSemesterId, Mode=TwoWay}" />
+        <Button Content="Refresh"
+                Command="{Binding RefreshCommand}" />
+      </StackPanel>
+
+      <Button Grid.Column="1"
+              Content="+ Add New"
+              Command="{Binding AddNewCommand}" />
+    </Grid>
+
+    <Grid Grid.Row="1"
+          ColumnDefinitions="2*,*"
+          ColumnSpacing="12">
+      <Border BorderBrush="#CFD8E3"
+              BorderThickness="1"
+              CornerRadius="6"
+              Padding="6">
+        <dg:DataGrid ItemsSource="{Binding Subjects}"
+                     SelectedItem="{Binding SelectedSubject, Mode=TwoWay}"
+                     AutoGenerateColumns="False"
+                     IsReadOnly="True"
+                     GridLinesVisibility="All"
+                     HeadersVisibility="Column"
+                     RowHeight="34">
+          <dg:DataGrid.Columns>
+            <dg:DataGridTextColumn Header="Code" Binding="{Binding Code}" Width="120" />
+            <dg:DataGridTextColumn Header="Name" Binding="{Binding Name}" Width="*" />
+            <dg:DataGridTextColumn Header="Credits" Binding="{Binding Credits}" Width="90" />
+            <dg:DataGridTextColumn Header="Lecturer" Binding="{Binding Lecturer}" Width="220" />
+            <dg:DataGridTemplateColumn Header="Actions" Width="90">
+              <dg:DataGridTemplateColumn.CellTemplate>
+                <DataTemplate>
+                  <Button Content="Delete"
+                          Command="{Binding DataContext.DeleteCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                          CommandParameter="{Binding}" />
+                </DataTemplate>
+              </dg:DataGridTemplateColumn.CellTemplate>
+            </dg:DataGridTemplateColumn>
+          </dg:DataGrid.Columns>
+        </dg:DataGrid>
+      </Border>
+
+      <Border Grid.Column="1"
+              BorderBrush="#CFD8E3"
+              BorderThickness="1"
+              CornerRadius="6"
+              Padding="12">
+        <StackPanel Spacing="8">
+          <TextBlock Text="{Binding PageTitle}"
+                     FontSize="20"
+                     FontWeight="SemiBold" />
+          <TextBlock Text="{Binding IsNew, StringFormat=Mode: {0}}"
+                     Opacity="0.7" />
+
+          <TextBlock Text="Semester ID" />
+          <TextBox Text="{Binding SemesterId, Mode=TwoWay}" />
+
+          <TextBlock Text="Code" />
+          <TextBox Text="{Binding Code, Mode=TwoWay}" />
+
+          <TextBlock Text="Name" />
+          <TextBox Text="{Binding Name, Mode=TwoWay}" />
+
+          <TextBlock Text="Credits" />
+          <TextBox Text="{Binding Credits, Mode=TwoWay}" />
+
+          <TextBlock Text="Lecturer" />
+          <TextBox Text="{Binding Lecturer, Mode=TwoWay}" />
+
+          <StackPanel Orientation="Horizontal"
+                      Spacing="8"
+                      HorizontalAlignment="Right"
+                      Margin="0,6,0,0">
+            <Button Content="Cancel"
+                    Command="{Binding CancelCommand}" />
+            <Button Content="Save"
+                    Command="{Binding SaveCommand}" />
+          </StackPanel>
+        </StackPanel>
+      </Border>
+    </Grid>
+
+    <Border Grid.Row="2"
+            Background="#F5F8FC"
+            BorderBrush="#D7E0EA"
+            BorderThickness="1"
+            CornerRadius="6"
+            Padding="10,8">
+      <TextBlock Text="{Binding StatusMessage}"
+                 TextWrapping="Wrap" />
+    </Border>
+  </Grid>
+</UserControl>

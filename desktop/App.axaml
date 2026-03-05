@@ -1,0 +1,38 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:AcademicManager.Desktop.ViewModels"
+             xmlns:views="using:AcademicManager.Desktop.Views"
+             x:Class="AcademicManager.Desktop.App"
+             x:CompileBindings="False">
+  <Application.Styles>
+    <FluentTheme />
+    <StyleInclude Source="avares://Avalonia.Controls.DataGrid/Themes/Fluent.xaml" />
+  </Application.Styles>
+
+  <Application.DataTemplates>
+    <DataTemplate DataType="{x:Type vm:DashboardViewModel}">
+      <views:DashboardView />
+    </DataTemplate>
+    <DataTemplate DataType="{x:Type vm:SubjectsViewModel}">
+      <views:SubjectsView />
+    </DataTemplate>
+    <DataTemplate DataType="{x:Type vm:AssignmentsViewModel}">
+      <views:AssignmentsView />
+    </DataTemplate>
+    <DataTemplate DataType="{x:Type vm:MarksViewModel}">
+      <views:MarksView />
+    </DataTemplate>
+    <DataTemplate DataType="{x:Type vm:TimetableViewModel}">
+      <views:TimetableView />
+    </DataTemplate>
+    <DataTemplate DataType="{x:Type vm:ReportsViewModel}">
+      <views:ReportsView />
+    </DataTemplate>
+    <DataTemplate DataType="{x:Type vm:SettingsViewModel}">
+      <views:SettingsView />
+    </DataTemplate>
+    <DataTemplate DataType="{x:Type vm:SimplePageViewModel}">
+      <views:SimplePageView />
+    </DataTemplate>
+  </Application.DataTemplates>
+</Application>

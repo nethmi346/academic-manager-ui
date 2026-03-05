@@ -1,0 +1,42 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="AcademicManager.Desktop.MainWindow"
+        Width="1280"
+        Height="800"
+        MinWidth="1024"
+        MinHeight="680"
+        Title="Academic Manager"
+        x:CompileBindings="False">
+  <Grid RowDefinitions="Auto,*">
+    <Border Grid.Row="0"
+            Background="#EEF3F7"
+            BorderBrush="#D2DAE3"
+            BorderThickness="0,0,0,1"
+            Padding="16,12">
+      <Grid ColumnDefinitions="Auto,*,Auto">
+        <TextBlock Text="Academic Manager"
+                   FontSize="20"
+                   FontWeight="SemiBold"
+                   VerticalAlignment="Center"
+                   Margin="0,0,18,0" />
+
+        <StackPanel Grid.Column="1"
+                    Orientation="Horizontal"
+                    Spacing="8"
+                    VerticalAlignment="Center">
+          <Button Content="Dashboard" Command="{Binding ShowDashboardCommand}" />
+          <Button Content="Subjects" Command="{Binding ShowSubjectsCommand}" />
+          <Button Content="Assignments" Command="{Binding ShowAssignmentsCommand}" />
+          <Button Content="Marks" Command="{Binding ShowMarksCommand}" />
+          <Button Content="Timetable" Command="{Binding ShowTimetableCommand}" />
+          <Button Content="Reports" Command="{Binding ShowReportsCommand}" />
+          <Button Content="Settings" Command="{Binding ShowSettingsCommand}" />
+        </StackPanel>
+      </Grid>
+    </Border>
+
+    <Border Grid.Row="1" Padding="16">
+      <ContentControl Content="{Binding CurrentPageViewModel}" />
+    </Border>
+  </Grid>
+</Window>

@@ -1,0 +1,124 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:dg="clr-namespace:Avalonia.Controls;assembly=Avalonia.Controls.DataGrid"
+             x:Class="AcademicManager.Desktop.Views.TimetableView"
+             x:CompileBindings="False">
+  <Grid RowDefinitions="Auto,*,Auto"
+        RowSpacing="12">
+    <Grid ColumnDefinitions="*,Auto"
+          ColumnSpacing="10">
+      <StackPanel Orientation="Horizontal"
+                  Spacing="8"
+                  VerticalAlignment="Center">
+        <TextBlock Text="Semester Filter"
+                   VerticalAlignment="Center" />
+        <TextBox Width="90"
+                 Text="{Binding FilterSemesterId, Mode=TwoWay}" />
+        <Button Content="Refresh"
+                Command="{Binding RefreshCommand}" />
+      </StackPanel>
+
+      <Button Grid.Column="1"
+              Content="+ Add New"
+              Command="{Binding AddNewCommand}" />
+    </Grid>
+
+    <Grid Grid.Row="1"
+          ColumnDefinitions="2*,*"
+          ColumnSpacing="12">
+      <Border BorderBrush="#CFD8E3"
+              BorderThickness="1"
+              CornerRadius="6"
+              Padding="6">
+        <dg:DataGrid ItemsSource="{Binding Entries}"
+                     SelectedItem="{Binding SelectedEntry, Mode=TwoWay}"
+                     AutoGenerateColumns="False"
+                     IsReadOnly="True"
+                     GridLinesVisibility="All"
+                     HeadersVisibility="Column"
+                     RowHeight="34">
+          <dg:DataGrid.Columns>
+            <dg:DataGridTextColumn Header="Day" Binding="{Binding DayOfWeek}" Width="80" />
+            <dg:DataGridTextColumn Header="Start" Binding="{Binding StartTime}" Width="90" />
+            <dg:DataGridTextColumn Header="End" Binding="{Binding EndTime}" Width="90" />
+            <dg:DataGridTextColumn Header="Subject ID" Binding="{Binding SubjectId}" Width="95" />
+            <dg:DataGridTextColumn Header="Location" Binding="{Binding Location}" Width="*" />
+            <dg:DataGridTemplateColumn Header="Actions" Width="90">
+              <dg:DataGridTemplateColumn.CellTemplate>
+                <DataTemplate>
+                  <Button Content="Delete"
+                          Command="{Binding DataContext.DeleteCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                          CommandParameter="{Binding}" />
+                </DataTemplate>
+              </dg:DataGridTemplateColumn.CellTemplate>
+            </dg:DataGridTemplateColumn>
+          </dg:DataGrid.Columns>
+        </dg:DataGrid>
+      </Border>
+
+      <Border Grid.Column="1"
+              BorderBrush="#CFD8E3"
+              BorderThickness="1"
+              CornerRadius="6"
+              Padding="12">
+        <StackPanel Spacing="8">
+          <TextBlock Text="{Binding PageTitle}"
+                     FontSize="20"
+                     FontWeight="SemiBold" />
+          <TextBlock Text="{Binding IsNew, StringFormat=Mode: {0}}"
+                     Opacity="0.7" />
+
+          <TextBlock Text="Semester ID" />
+          <TextBox Text="{Binding SemesterId, Mode=TwoWay}" />
+
+          <TextBlock Text="Day Of Week (0-6)" />
+          <TextBox Text="{Binding DayOfWeek, Mode=TwoWay}" />
+
+          <TextBlock Text="Start Time (HH:mm)" />
+          <TextBox Text="{Binding StartTime, Mode=TwoWay}" />
+
+          <TextBlock Text="End Time (HH:mm)" />
+          <TextBox Text="{Binding EndTime, Mode=TwoWay}" />
+
+          <TextBlock Text="Subject" />
+          <ComboBox ItemsSource="{Binding Subjects}"
+                    SelectedItem="{Binding EditSubject, Mode=TwoWay}">
+            <ComboBox.ItemTemplate>
+              <DataTemplate>
+                <TextBlock Text="{Binding DisplayName}" />
+              </DataTemplate>
+            </ComboBox.ItemTemplate>
+          </ComboBox>
+
+          <TextBlock Text="Location" />
+          <TextBox Text="{Binding Location, Mode=TwoWay}" />
+
+          <TextBlock Text="Note" />
+          <TextBox Text="{Binding Note, Mode=TwoWay}"
+                   AcceptsReturn="True"
+                   MinHeight="60" />
+
+          <StackPanel Orientation="Horizontal"
+                      Spacing="8"
+                      HorizontalAlignment="Right"
+                      Margin="0,6,0,0">
+            <Button Content="Cancel"
+                    Command="{Binding CancelCommand}" />
+            <Button Content="Save"
+                    Command="{Binding SaveCommand}" />
+          </StackPanel>
+        </StackPanel>
+      </Border>
+    </Grid>
+
+    <Border Grid.Row="2"
+            Background="#F5F8FC"
+            BorderBrush="#D7E0EA"
+            BorderThickness="1"
+            CornerRadius="6"
+            Padding="10,8">
+      <TextBlock Text="{Binding StatusMessage}"
+                 TextWrapping="Wrap" />
+    </Border>
+  </Grid>
+</UserControl>

@@ -1,0 +1,18 @@
+# .NET/Avalonia build artifacts
+**/bin/
+**/obj/
+
+# User/IDE files
+*.user
+*.suo
+*.userprefs
+.vs/
+.idea/
+.vscode/
+
+# Logs/artifacts
+*.log
+TestResults/
+
+# OS
+.DS_Store
